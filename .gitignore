@@ -1,0 +1,25 @@
+# Dependencias y compilados
+node_modules/
+**/build/
+.gradle/
+.kotlin/
+.dart_tool/
+*.iml
+.idea/
+.cxx/
+
+# Configuración local y secretos
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+
+# Archivos temporales
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+test/resultados.xml

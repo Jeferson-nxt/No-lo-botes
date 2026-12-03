@@ -1,0 +1,18 @@
+{
+  "meals": [
+    {
+      "strMeal": "Belgian Waterzooi Chicken",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg",
+      "idMeal": "53466",
+      "strArea": null,
+      "strCountry": "Belgium"
+    },
+    {
+      "strMeal": "Bengali Chicken Curry with Potatoes",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/9ya6o71780262651.jpg",
+      "idMeal": "53453",
+      "strArea": null,
+      "strCountry": "Bangladesh"
+    }
+  ]
+}

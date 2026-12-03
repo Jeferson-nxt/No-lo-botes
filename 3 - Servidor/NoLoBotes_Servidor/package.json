@@ -1,0 +1,22 @@
+{
+  "name": "nolobotes-api-rest",
+  "version": "1.1.0",
+  "description": "Servidor REST de NoLoBotes: respaldo del inventario de alimentos (Node.js + Express + PostgreSQL)",
+  "main": "src/servidor.js",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "dev": "node --watch src/servidor.js",
+    "db:crear": "node scripts/base-de-datos.js crear",
+    "db:reiniciar": "node scripts/base-de-datos.js reiniciar",
+    "test": "node --test --test-concurrency=1",
+    "test:reporte": "node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test/resultados.xml"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

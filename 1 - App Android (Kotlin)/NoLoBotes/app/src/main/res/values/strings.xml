@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nombre visible de la app. Cambiarlo aquí basta para renombrarla en el teléfono y en la barra superior. -->
+    <string name="app_name">NoLoBotes</string>
+</resources>

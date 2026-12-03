@@ -1,0 +1,400 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "ba59483608b602fe22b0223649a87d6f",
+    "entities": [
+      {
+        "tableName": "categorias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`categoriaId` INTEGER NOT NULL, `nombre` TEXT NOT NULL, PRIMARY KEY(`categoriaId`))",
+        "fields": [
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoriaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "categoriaId"
+          ]
+        }
+      },
+      {
+        "tableName": "alimentos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idAlimento` TEXT NOT NULL, `categoriaId` INTEGER NOT NULL, `nombre` TEXT NOT NULL, `cantidad` REAL NOT NULL, `unidad` TEXT NOT NULL, `ubicacion` TEXT NOT NULL, `fechaIngreso` INTEGER NOT NULL, `fechaVencimiento` INTEGER NOT NULL, `activo` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `syncState` TEXT NOT NULL, PRIMARY KEY(`idAlimento`), FOREIGN KEY(`categoriaId`) REFERENCES `categorias`(`categoriaId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "idAlimento",
+            "columnName": "idAlimento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoriaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cantidad",
+            "columnName": "cantidad",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unidad",
+            "columnName": "unidad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ubicacion",
+            "columnName": "ubicacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaIngreso",
+            "columnName": "fechaIngreso",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaVencimiento",
+            "columnName": "fechaVencimiento",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activo",
+            "columnName": "activo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "idAlimento"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_alimentos_categoriaId",
+            "unique": false,
+            "columnNames": [
+              "categoriaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_alimentos_categoriaId` ON `${TABLE_NAME}` (`categoriaId`)"
+          },
+          {
+            "name": "index_alimentos_activo_fechaVencimiento",
+            "unique": false,
+            "columnNames": [
+              "activo",
+              "fechaVencimiento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_alimentos_activo_fechaVencimiento` ON `${TABLE_NAME}` (`activo`, `fechaVencimiento`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "categorias",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "categoriaId"
+            ],
+            "referencedColumns": [
+              "categoriaId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "movimientos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idMovimiento` TEXT NOT NULL, `idAlimento` TEXT NOT NULL, `nombreAlimento` TEXT NOT NULL, `cantidad` REAL NOT NULL, `unidad` TEXT NOT NULL, `tipoResultado` TEXT NOT NULL, `fechaResultado` INTEGER NOT NULL, `syncState` TEXT NOT NULL DEFAULT 'PENDIENTE', PRIMARY KEY(`idMovimiento`), FOREIGN KEY(`idAlimento`) REFERENCES `alimentos`(`idAlimento`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "idMovimiento",
+            "columnName": "idMovimiento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idAlimento",
+            "columnName": "idAlimento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreAlimento",
+            "columnName": "nombreAlimento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cantidad",
+            "columnName": "cantidad",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unidad",
+            "columnName": "unidad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoResultado",
+            "columnName": "tipoResultado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaResultado",
+            "columnName": "fechaResultado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'PENDIENTE'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "idMovimiento"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_movimientos_idAlimento",
+            "unique": false,
+            "columnNames": [
+              "idAlimento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_movimientos_idAlimento` ON `${TABLE_NAME}` (`idAlimento`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "alimentos",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idAlimento"
+            ],
+            "referencedColumns": [
+              "idAlimento"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "recetas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idReceta` TEXT NOT NULL, `titulo` TEXT NOT NULL, `imagenUrl` TEXT, `categoria` TEXT, `area` TEXT, `instrucciones` TEXT, `fuenteUrl` TEXT, `actualizadoEn` INTEGER NOT NULL, PRIMARY KEY(`idReceta`))",
+        "fields": [
+          {
+            "fieldPath": "idReceta",
+            "columnName": "idReceta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "imagenUrl",
+            "columnName": "imagenUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoria",
+            "columnName": "categoria",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "area",
+            "columnName": "area",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "instrucciones",
+            "columnName": "instrucciones",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fuenteUrl",
+            "columnName": "fuenteUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actualizadoEn",
+            "columnName": "actualizadoEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "idReceta"
+          ]
+        }
+      },
+      {
+        "tableName": "ingredientes_receta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idReceta` TEXT NOT NULL, `posicion` INTEGER NOT NULL, `nombre` TEXT NOT NULL, `medida` TEXT NOT NULL, PRIMARY KEY(`idReceta`, `posicion`), FOREIGN KEY(`idReceta`) REFERENCES `recetas`(`idReceta`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "idReceta",
+            "columnName": "idReceta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posicion",
+            "columnName": "posicion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medida",
+            "columnName": "medida",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "idReceta",
+            "posicion"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "recetas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idReceta"
+            ],
+            "referencedColumns": [
+              "idReceta"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "busquedas_receta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`termino` TEXT NOT NULL, `idReceta` TEXT NOT NULL, `posicion` INTEGER NOT NULL, `fechaBusqueda` INTEGER NOT NULL, PRIMARY KEY(`termino`, `idReceta`), FOREIGN KEY(`idReceta`) REFERENCES `recetas`(`idReceta`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "termino",
+            "columnName": "termino",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idReceta",
+            "columnName": "idReceta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posicion",
+            "columnName": "posicion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaBusqueda",
+            "columnName": "fechaBusqueda",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "termino",
+            "idReceta"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_busquedas_receta_idReceta",
+            "unique": false,
+            "columnNames": [
+              "idReceta"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_busquedas_receta_idReceta` ON `${TABLE_NAME}` (`idReceta`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "recetas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idReceta"
+            ],
+            "referencedColumns": [
+              "idReceta"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ba59483608b602fe22b0223649a87d6f')"
+    ]
+  }
+}
